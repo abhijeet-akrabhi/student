@@ -29,6 +29,7 @@ app.post('/student', async (req, res) => {
         });
     } catch (err) {
         console.log(err);
+        res.status(500).send("Server Error");
     }
 });
 
@@ -102,6 +103,10 @@ app.get('/student', async (req, res) => {
 
 // run express server
 const port = process.env.PORT || 4001;
-app.listen(port, () => {
-    console.log(`app is running on port ${port}`);
-}); 
+if (require.main === module) {
+    app.listen(port, () => {
+        console.log(`app is running on port ${port}`);
+    });
+}
+
+module.exports = app;
