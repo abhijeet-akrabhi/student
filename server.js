@@ -16,6 +16,12 @@ app.post('/student', async (req, res) => {
     console.log(req.body);
     try {
         const { name, designation, salary } = req.body;
+        if (!name || !designation || !salary) {
+            return res.status(400).json({
+                status: "fail",
+                message: "Missing required fields: name, designation, salary"
+            });
+        }
         const results = await db.query(
             "INSERT INTO student (name, regd, dept) VALUES ($1, $2, $3) returning *",
             [name, designation, salary]
@@ -29,6 +35,7 @@ app.post('/student', async (req, res) => {
         });
     } catch (err) {
         console.log(err);
+        res.status(500).json({ status: "error", message: "Internal Server Error" });
     }
 });
 
@@ -102,6 +109,10 @@ app.get('/student', async (req, res) => {
 
 // run express server
 const port = process.env.PORT || 4001;
-app.listen(port, () => {
-    console.log(`app is running on port ${port}`);
-}); 
+if (require.main === module) {
+    app.listen(port, () => {
+        console.log(`app is running on port ${port}`);
+    });
+}
+
+module.exports = app;
