@@ -10,6 +10,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(morgan('dev'));
+app.use(express.static('public'));
 
 // INSERT A NEW EMPLOYEE DATA
 app.post('/student', async (req, res) => {

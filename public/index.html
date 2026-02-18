@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<title>Student Directory</title>
+<style>body{font-family:system-ui;max-width:600px;margin:2rem auto;padding:1rem}</style>
+<h1>Student Directory</h1>
+<ul id="list"></ul>
+<script>
+  fetch('/student').then(r=>r.json()).then(({data}) => {
+    document.getElementById('list').innerHTML = (data.allemployee||[]).map(s =>
+      `<li>${s.name} (ID: ${s.regd}, Dept: ${s.dept})</li>`).join('');
+  }).catch(e => document.body.append("Failed to load students."));
+</script>
