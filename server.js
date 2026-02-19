@@ -10,15 +10,16 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(morgan('dev'));
+app.use(express.static('public'));
 
 // INSERT A NEW EMPLOYEE DATA
 app.post('/student', async (req, res) => {
     console.log(req.body);
     try {
-        const { name, designation, salary } = req.body;
+        const { name, regd, dept } = req.body;
         const results = await db.query(
             "INSERT INTO student (name, regd, dept) VALUES ($1, $2, $3) returning *",
-            [name, designation, salary]
+            [name, regd, dept]
         );
         console.log(results);
         res.status(201).json({
@@ -29,6 +30,7 @@ app.post('/student', async (req, res) => {
         });
     } catch (err) {
         console.log(err);
+        res.status(500).json({ status: "error", message: err.message });
     }
 });
 
@@ -47,6 +49,7 @@ app.get('/student', async (req, res) => {
         });
     } catch (err) {
         console.log(err);
+        res.status(500).json({ status: "error", message: err.message });
     } 
 });
 
@@ -104,4 +107,4 @@ app.get('/student', async (req, res) => {
 const port = process.env.PORT || 4001;
 app.listen(port, () => {
     console.log(`app is running on port ${port}`);
-}); 
+});
