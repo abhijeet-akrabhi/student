@@ -11,6 +11,31 @@ app.use(cors());
 app.use(express.json());
 app.use(morgan('dev'));
 
+// UX: API Documentation / Landing Page
+app.get('/', (req, res) => {
+    res.send(`
+        <div style="font-family: system-ui, sans-serif; max-width: 600px; margin: 2rem auto; padding: 2rem; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <h1 style="color: #0056b3; margin-top: 0;">Student Management API</h1>
+            <p>Welcome! Use the endpoints below to manage student data.</p>
+
+            <h3>Available Endpoints</h3>
+            <ul style="line-height: 1.6;">
+                <li>
+                    <strong>GET /student</strong>
+                    <br><span style="color: #666; font-size: 0.9em;">Retrieve all students.</span>
+                </li>
+                <li style="margin-top: 0.5rem;">
+                    <strong>POST /student</strong>
+                    <br><span style="color: #666; font-size: 0.9em;">Add a new student.</span>
+                    <div style="background: #f4f4f4; padding: 0.5rem; border-radius: 4px; font-family: monospace; font-size: 0.85em; margin-top: 0.25rem;">
+                        Body: { "name": "...", "designation": "...", "salary": "..." }
+                    </div>
+                </li>
+            </ul>
+        </div>
+    `);
+});
+
 // INSERT A NEW EMPLOYEE DATA
 app.post('/student', async (req, res) => {
     console.log(req.body);
@@ -29,6 +54,7 @@ app.post('/student', async (req, res) => {
         });
     } catch (err) {
         console.log(err);
+        res.status(500).json({ status: "error", message: "Internal Server Error" });
     }
 });
 
@@ -47,6 +73,7 @@ app.get('/student', async (req, res) => {
         });
     } catch (err) {
         console.log(err);
+        res.status(500).json({ status: "error", message: "Internal Server Error" });
     } 
 });
 
