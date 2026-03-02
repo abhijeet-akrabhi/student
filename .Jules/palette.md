@@ -1,0 +1,3 @@
+## 2026-03-02 - Added Root Level API Documentation
+**Learning:** Headless API applications often neglect the developer user experience at the root path (`/`), displaying default 404 errors instead of useful information. A simple HTML page mapping out endpoints provides an immediate discoverability and usability improvement for developers interacting with the API via the browser.
+**Action:** When working on APIs with no dedicated frontend or `public` directory, implement a lightweight and accessible root HTML page detailing the endpoints and their expected payloads/responses. Ensure this page uses semantic tags.
